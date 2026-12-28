@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾光笔记 · 我的个人博客</title>
+<meta name="description" content="记录生活、思考与成长的个人博客">
+<style>
+  :root{
+    --bg:#faf8f4;
+    --paper:#ffffff;
+    --ink:#1f2328;
+    --ink-soft:#3a4048;
+    --muted:#6b7280;
+    --line:#e7e2d8;
+    --accent:#b45309;
+    --accent-soft:#fdf3e7;
+    --shadow:0 1px 2px rgba(31,35,40,.05),0 8px 24px rgba(31,35,40,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px}
+
+  /* ---------- 顶部导航 ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,248,244,.86);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.5px}
+  .brand .dot{
+    width:26px;height:26px;border-radius:8px;
+    background:linear-gradient(135deg,var(--accent),#e08a2e);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:14px;font-family:Georgia,serif;
+  }
+  .brand span.name{font-family:Georgia,"Songti SC",serif;font-size:18px}
+  nav.menu{display:flex;gap:28px;font-size:14.5px;color:var(--ink-soft)}
+  nav.menu a{position:relative;padding:4px 0;transition:color .2s}
+  nav.menu a:hover{color:var(--accent)}
+  nav.menu a::after{
+    content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;
+    background:var(--accent);border-radius:2px;transition:width .25s;
+  }
+  nav.menu a:hover::after{width:100%}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:72px 0 56px;text-align:center}
+  .hero .eyebrow{
+    display:inline-block;font-size:12.5px;letter-spacing:2px;color:var(--accent);
+    background:var(--accent-soft);padding:5px 14px;border-radius:999px;
+    margin-bottom:22px;font-weight:600;
+  }
+  .hero h1{
+    font-family:Georgia,"Songti SC",serif;
+    font-size:clamp(32px,5.5vw,48px);
+    line-height:1.3;font-weight:700;letter-spacing:.5px;
+  }
+  .hero p.sub{
+    max-width:560px;margin:20px auto 0;color:var(--muted);font-size:16px;
+  }
+  .hero .meta{margin-top:26px;display:flex;gap:22px;justify-content:center;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+  .hero .meta b{color:var(--ink);font-weight:600;font-size:15px;margin-right:4px}
+
+  /* ---------- 分区标题 ---------- */
+  .section{padding:26px 0}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:22px}
+  .sec-head h2{
+    font-family:Georgia,"Songti SC",serif;font-size:22px;font-weight:700;
+    display:flex;align-items:center;gap:10px;
+  }
+  .sec-head h2::before{content:"";width:4px;height:20px;border-radius:2px;background:var(--accent)}
+  .sec-head .more{font-size:13.5px;color:var(--muted)}
+  .sec-head .more:hover{color:var(--accent)}
+
+  /* ---------- 文章卡片 ---------- */
+  .posts{display:grid;gap:18px}
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:16px;
+    padding:26px 28px;box-shadow:var(--shadow);
+    transition:transform .22s ease, box-shadow .22s ease, border-color .22s;
+    cursor:pointer;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(31,35,40,.05),0 16px 36px rgba(31,35,40,.10);border-color:#dcd5c6}
+  .card .tags{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  .tag{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .card h3{font-family:Georgia,"Songti SC",serif;font-size:19.5px;line-height:1.5;font-weight:700;margin-bottom:10px}
+  .card p.excerpt{color:var(--ink-soft);font-size:14.5px;margin-bottom:16px}
+  .card .foot{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+  .card .foot .read{color:var(--accent);font-weight:600}
+
+  /* ---------- 关于 ---------- */
+  .about{
+    background:var(--paper);border:1px solid var(--line);border-radius:16px;
+    padding:34px 30px;box-shadow:var(--shadow);
+    display:flex;gap:26px;align-items:center;flex-wrap:wrap;
+  }
+  .avatar{
+    width:88px;height:88px;border-radius:50%;flex-shrink:0;
+    background:linear-gradient(135deg,#f3d9b1,#e8b980);
+    display:flex;align-items:center;justify-content:center;
+    font-family:Georgia,serif;font-size:32px;color:#8a4b0a;font-weight:700;
+    box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--line);
+  }
+  .about .txt{flex:1;min-width:240px}
+  .about h3{font-family:Georgia,"Songti SC",serif;font-size:19px;margin-bottom:8px}
+  .about p{color:var(--ink-soft);font-size:14.5px}
+  .about .links{display:flex;gap:14px;margin-top:14px;font-size:13px}
+  .about .links a{color:var(--accent);font-weight:600}
+
+  /* ---------- 订阅 / 页脚 ---------- */
+  footer{margin-top:56px;border-top:1px solid var(--line);padding:34px 0 44px;text-align:center;color:var(--muted);font-size:13px}
+  footer .f-brand{font-family:Georgia,"Songti SC",serif;font-size:16px;color:var(--ink);margin-bottom:8px;font-weight:700}
+  footer .f-links{display:flex;gap:18px;justify-content:center;margin:12px 0}
+  footer .f-links a:hover{color:var(--accent)}
+
+  @media (max-width:640px){
+    .nav-inner{height:56px}
+    nav.menu{gap:16px;font-size:13.5px}
+    .hero{padding:48px 0 36px}
+    .card{padding:22px 20px}
+    .about{padding:26px 22px;justify-content:center;text-align:center}
+    .about .links{justify-content:center}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand">
+      <div class="dot">拾</div>
+      <span class="name">拾光笔记</span>
+    </div>
+    <nav class="menu">
+      <a href="#home">首页</a>
+      <a href="#posts">文章</a>
+      <a href="#about">关于</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="home">
+    <span class="eyebrow">PERSONAL BLOG</span>
+    <h1>把日子过成文字，<br>让思考留下痕迹</h1>
+    <p class="sub">这里记录我的阅读、思考与生活片段。不追逐热闹，只愿认真写下每一段值得记住的时光。</p>
+    <div class="meta">
+      <span><b>28</b>篇文章</span>
+      <span><b>6</b>个标签</span>
+      <span><b>2026</b>年开始记录</span>
+    </div>
+  </section>
+
+  <section class="section" id="posts">
+    <div class="sec-head">
+      <h2>最新文章</h2>
+      <a class="more" href="#posts">查看全部 →</a>
+    </div>
+    <div class="posts">
+
+      <article class="card">
+        <div class="tags"><span class="tag">思考</span><span class="tag">写作</span></div>
+        <h3>为什么我开始坚持写博客</h3>
+        <p class="excerpt">在信息爆炸的时代，把想法写下来，是一种对抗遗忘的方式。写作让我把散乱的念头整理成线，也让每一个普通的日子变得可被回望。</p>
+        <div class="foot"><span>2026 年 12 月 20 日 · 6 分钟阅读</span><span class="read">阅读全文 →</span></div>
+      </article>
+
+      <article class="card">
+        <div class="tags"><span class="tag">阅读</span><span class="tag">书单</span></div>
+        <h3>这一年，我读过最值得推荐的五本书</h3>
+        <p class="excerpt">从一本小说到一册随笔，这五本书在不同阶段给了我不同的答案。它们没有教我成功，却让我更理解自己。</p>
+        <div class="foot"><span>2026 年 12 月 08 日 · 8 分钟阅读</span><span class="read">阅读全文 →</span></div>
+      </article>
+
+      <article class="card">
+        <div class="tags"><span class="tag">生活</span><span class="tag">记录</span></div>
+        <h3>一个安静周末的正确打开方式</h3>
+        <p class="excerpt">不用计划满当当，也不必去远方。一杯咖啡、一段散步、一本没读完的书，就足够把一周的疲惫慢慢熨平。</p>
+        <div class="foot"><span>2026 年 11 月 26 日 · 4 分钟阅读</span><span class="read">阅读全文 →</span></div>
+      </article>
+
+      <article class="card">
+        <div class="tags"><span class="tag">成长</span><span class="tag">复盘</span></div>
+        <h3>把年度目标拆成一个个可以完成的小事</h3>
+        <p class="excerpt">宏大的计划常常败给具体的今天。与其焦虑一整年，不如认真完成眼下这一周。这是我的年度复盘方法。</p>
+        <div class="foot"><span>2026 年 11 月 12 日 · 7 分钟阅读</span><span class="read">阅读全文 →</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="sec-head"><h2>关于我</h2></div>
+    <div class="about">
+      <div class="avatar">拾</div>
+      <div class="txt">
+        <h3>你好，我是拾光</h3>
+        <p>一个喜欢读书、写字和散步的普通人。相信持续记录的力量，也希望这些文字能与屏幕前的你产生一点点共鸣。</p>
+        <div class="links">
+          <a href="#home">邮件</a>
+          <a href="#home">微博</a>
+          <a href="#home">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-brand">拾光笔记</div>
+    <div class="f-links">
+      <a href="#home">首页</a>
+      <a href="#posts">文章</a>
+      <a href="#about">关于</a>
+    </div>
+    <div>© 2026 拾光笔记 · 用心记录每一天</div>
+  </div>
+</footer>
+
+</body>
+</html>
