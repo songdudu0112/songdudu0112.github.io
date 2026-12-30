@@ -37,9 +37,9 @@
 
   /* ---------- 侧边栏 ---------- */
   .sidebar{
-    width:190px;flex-shrink:0;background:rgba(255,255,255,.78);
-    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-    border-right:1px solid rgba(232,227,217,.9);
+    width:190px;flex-shrink:0;background:rgba(255,255,255,.5);
+    backdrop-filter:blur(18px) saturate(1.1);-webkit-backdrop-filter:blur(18px) saturate(1.1);
+    border-right:1px solid rgba(255,255,255,.55);
     display:flex;flex-direction:column;
     position:sticky;top:0;height:100vh;
     padding:18px 0 14px;
@@ -62,13 +62,19 @@
   .nav button.private-btn{color:var(--blue)}
   .nav button.private-btn.active{background:var(--blue-soft);color:var(--blue)}
   .nav button.hidden{display:none}
-  .sidebar-foot{margin-top:auto;padding:14px 12px 0}
+  .sidebar-foot{margin-top:auto;padding:14px 12px 0;display:flex;flex-direction:column;gap:8px}
   #lockBtn{
     width:100%;padding:10px;border:1px dashed var(--line);border-radius:10px;
     background:transparent;color:var(--muted);cursor:pointer;font-size:13.5px;
     transition:.2s;
   }
   #lockBtn:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-soft)}
+  #accountBtn{
+    width:100%;padding:10px;border:1px dashed rgba(255,255,255,.7);border-radius:10px;
+    background:rgba(255,255,255,.35);color:var(--muted);cursor:pointer;font-size:13.5px;
+    transition:.2s;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+  #accountBtn:hover{border-color:var(--blue);color:var(--blue);background:rgba(238,244,253,.5)}
 
   /* ---------- 主区 ---------- */
   .content{flex:1;padding:26px 30px;min-width:0}
@@ -76,32 +82,126 @@
   .view.active{display:block;animation:fade .25s ease}
   @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   .panel{
-    background:rgba(255,255,255,.86);border:1px solid rgba(232,227,217,.9);border-radius:16px;
-    padding:20px 22px;box-shadow:var(--shadow);
-    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.6);border-radius:16px;
+    padding:20px 22px;box-shadow:0 8px 30px rgba(31,60,90,.12);
+    backdrop-filter:blur(16px) saturate(1.15);-webkit-backdrop-filter:blur(16px) saturate(1.15);
   }
   .panel-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
   .panel-head h3{font-family:Georgia,"Songti SC",serif;font-size:18px;font-weight:700}
   .panel-head .hint{font-size:12.5px;color:var(--muted)}
 
+  /* ---------- 自己的博客头部 ---------- */
+  .own-header{
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+    border-radius:20px;padding:26px 30px;margin-bottom:18px;
+    background:rgba(255,255,255,.42);
+    backdrop-filter:blur(16px) saturate(1.15);-webkit-backdrop-filter:blur(16px) saturate(1.15);
+    border:1px solid rgba(255,255,255,.62);
+    box-shadow:0 10px 34px rgba(31,60,90,.13);
+  }
+  .own-kicker{font-size:12.5px;letter-spacing:2px;color:var(--blue);font-weight:700;margin-bottom:6px}
+  .own-title{
+    font-family:Georgia,"Songti SC",serif;font-size:clamp(26px,4.4vw,40px);
+    line-height:1.25;font-weight:700;letter-spacing:1px;
+  }
+  .own-sub{font-size:13.5px;color:var(--muted);margin-top:8px}
+  .own-right{display:flex;flex-direction:column;gap:10px;align-items:center;flex-shrink:0}
+  .own-avatar{
+    width:64px;height:64px;border-radius:18px;
+    background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.7);
+    display:flex;align-items:center;justify-content:center;
+    font-family:Georgia,serif;font-size:28px;color:var(--blue);font-weight:700;
+    box-shadow:0 6px 18px rgba(47,111,208,.18);
+  }
+  .own-time{
+    text-align:center;padding:7px 14px;border-radius:12px;
+    background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.65);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  }
+  .own-time .clock-time{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;font-weight:700;letter-spacing:1px}
+  .own-time .clock-date{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+
+  /* ---------- 别人的博客 ---------- */
+  .others-section{margin-top:18px}
+  .others-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+  .others-head h2{font-family:Georgia,"Songti SC",serif;font-size:22px;font-weight:700;display:flex;align-items:center;gap:10px}
+  .others-head h2::before{content:"";width:4px;height:20px;border-radius:2px;background:var(--blue)}
+  .others-head .hint{font-size:12.5px;color:var(--muted)}
+  .others-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+  .other-card{
+    aspect-ratio:1;display:flex;flex-direction:column;
+    border-radius:16px;padding:18px;cursor:pointer;transition:transform .2s,box-shadow .2s;
+    background:rgba(255,255,255,.42);
+    backdrop-filter:blur(14px) saturate(1.1);-webkit-backdrop-filter:blur(14px) saturate(1.1);
+    border:1px solid rgba(255,255,255,.62);
+    box-shadow:0 8px 26px rgba(31,60,90,.1);
+  }
+  .other-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(31,60,90,.16)}
+  .other-avatar{
+    width:44px;height:44px;border-radius:12px;margin-bottom:12px;
+    display:flex;align-items:center;justify-content:center;font-size:20px;
+    background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);
+  }
+  .other-name{font-size:15px;font-weight:700;margin-bottom:4px}
+  .other-desc{font-size:12.5px;color:var(--muted);line-height:1.6;flex:1;overflow:hidden}
+  .other-link{display:inline-block;margin-top:10px;font-size:12.5px;color:var(--blue);font-weight:600}
+
+  /* ---------- 账号登录 / 注册 ---------- */
+  .auth-box{max-width:480px;margin:0 auto;text-align:center;padding:30px 26px}
+  .auth-box h3{font-family:Georgia,"Songti SC",serif;font-size:20px;margin-bottom:8px}
+  .auth-sub{font-size:13px;color:var(--muted);margin-bottom:18px}
+  .auth-fields{display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+  .auth-fields input{
+    padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.7);
+    background:rgba(255,255,255,.55);font-size:17px;text-align:center;outline:none;color:var(--ink);
+  }
+  .auth-fields input:focus{border-color:var(--blue);background:rgba(255,255,255,.78)}
+  .auth-actions{display:flex;gap:12px;justify-content:center}
+  .auth-msg{font-size:13px;color:#c0392b;margin-top:12px;min-height:18px}
+  .auth-msg.ok{color:var(--green)}
+
+  /* ---------- 加好友 / 聊天 ---------- */
+  .other-actions{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:10px;flex-wrap:wrap}
+  .friend-badge{font-size:11.5px;color:var(--green);background:var(--green-soft);padding:2px 8px;border-radius:999px;font-weight:600}
+  .chat-box{width:min(460px,100%);display:flex;flex-direction:column;padding:0;overflow:hidden}
+  .chat-head{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid rgba(255,255,255,.6)}
+  .chat-head h3{font-family:Georgia,"Songti SC",serif;font-size:17px;margin:0}
+  #chatClose{border:0;background:transparent;font-size:16px;cursor:pointer;color:var(--muted)}
+  .chat-msgs{height:300px;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:10px;background:rgba(255,255,255,.35)}
+  .chat-empty{color:var(--muted);font-size:13px;text-align:center;margin:auto}
+  .chat-input-row{display:flex;gap:10px;padding:14px 18px;border-top:1px solid rgba(255,255,255,.6)}
+  .chat-input-row input{flex:1;padding:10px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.6);outline:none;font-size:14px;color:var(--ink)}
+  .chat-input-row input:focus{border-color:var(--blue)}
+
+  /* ---------- 朋友页 ---------- */
+  .friend-item{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid rgba(255,255,255,.6);border-radius:12px;background:rgba(255,255,255,.4);margin-bottom:12px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .friend-avatar{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+  .friend-info{flex:1;min-width:0}
+  .friend-name{font-size:15px;font-weight:700}
+  .friend-sub{font-size:12px;color:var(--muted)}
+  .friends-empty{text-align:center;color:var(--muted);padding:40px 0;font-size:14px;line-height:2}
+  .friends-empty span{font-size:12.5px}
+
   /* ---------- 首页顶部双栏 ---------- */
   .top-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
-  .music-panel{border-top:3px solid var(--green);background:linear-gradient(180deg,var(--green-soft),var(--panel) 55%)}
-  .gallery-panel{border-top:3px solid var(--blue);background:linear-gradient(180deg,var(--blue-soft),var(--panel) 55%)}
+  .music-panel{border-top:3px solid var(--green);background:linear-gradient(180deg,rgba(238,250,244,.6),rgba(255,255,255,.36) 60%)}
+  .gallery-panel{border-top:3px solid var(--blue);background:linear-gradient(180deg,rgba(238,244,253,.6),rgba(255,255,255,.36) 60%)}
 
   /* 音乐播放器 */
   .now-playing{font-size:13px;color:var(--muted);margin-bottom:10px}
   .now-playing b{color:var(--ink);font-size:15px}
   .player-controls{display:flex;align-items:center;gap:14px;margin-bottom:12px}
   .player-controls button{
-    border:0;width:40px;height:40px;border-radius:50%;cursor:pointer;
-    background:#fff;border:1px solid var(--line);font-size:14px;color:var(--ink);
+    border:1px solid rgba(255,255,255,.7);width:40px;height:40px;border-radius:50%;cursor:pointer;
+    background:rgba(255,255,255,.45);font-size:14px;color:var(--ink);
     display:flex;align-items:center;justify-content:center;transition:.2s;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   }
   .player-controls button:hover{border-color:var(--green);color:var(--green)}
   .player-controls #playBtn{
-    width:48px;height:48px;background:var(--green);color:#fff;border-color:var(--green);
-    font-size:16px;box-shadow:0 6px 14px rgba(46,158,107,.3);
+    width:48px;height:48px;background:rgba(46,158,107,.62);color:#fff;border-color:rgba(255,255,255,.5);
+    font-size:16px;box-shadow:0 6px 14px rgba(46,158,107,.28);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   }
   .player-controls #playBtn:hover{background:#278a5c;color:#fff}
   .seek-wrap{width:100%;margin-bottom:12px}
@@ -171,15 +271,16 @@
   }
   .form-row input:focus,.form-row select:focus{border-color:var(--blue)}
   .btn{
-    padding:10px 20px;border:0;border-radius:10px;cursor:pointer;font-size:14px;
-    font-weight:600;background:var(--blue);color:#fff;transition:.2s;
+    padding:10px 20px;border:1px solid rgba(255,255,255,.45);border-radius:10px;cursor:pointer;font-size:14px;
+    font-weight:600;background:rgba(47,111,208,.68);color:#fff;transition:.2s;
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   }
-  .btn:hover{background:#2459ac}
-  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-  .btn.ghost:hover{border-color:var(--ink)}
-  .btn.green{background:var(--green)}
-  .btn.green:hover{background:#278a5c}
-  .btn.danger{background:#c0392b}
+  .btn:hover{background:rgba(36,89,172,.78)}
+  .btn.ghost{background:rgba(255,255,255,.4);color:var(--ink);border:1px solid rgba(255,255,255,.65);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .btn.ghost:hover{border-color:rgba(255,255,255,.9);background:rgba(255,255,255,.55)}
+  .btn.green{background:rgba(46,158,107,.68)}
+  .btn.green:hover{background:rgba(39,138,92,.78)}
+  .btn.danger{background:rgba(192,57,43,.75)}
   .btn.sm{padding:6px 12px;font-size:12.5px;border-radius:8px}
   .tip{font-size:12.5px;color:var(--muted);margin-top:8px}
   .ok-msg{color:var(--green);font-size:13px;margin-top:8px}
@@ -249,9 +350,11 @@
     .logo{width:40px;height:40px;font-size:18px;border-radius:11px;margin:0;flex-shrink:0}
     .nav{flex-direction:row;padding:0;gap:2px}
     .nav button{padding:8px 12px;font-size:14px;white-space:nowrap}
-    .sidebar-foot{margin:0 0 0 auto;padding:0;flex-shrink:0}
+    .sidebar-foot{margin:0 0 0 auto;padding:0;flex-shrink:0;flex-direction:row;gap:6px}
     #lockBtn{padding:8px 10px;font-size:12px;white-space:nowrap}
     .content{padding:18px 16px}
+    .own-header{flex-direction:column;text-align:center;padding:22px 18px}
+    .own-right{flex-direction:row;gap:16px}
     .top-grid,.video-grid{grid-template-columns:1fr}
     .ai-panel{height:calc(100vh - 220px)}
   }
@@ -268,11 +371,13 @@
       <button data-view="video">视频</button>
       <button data-view="ai">AI</button>
       <button data-view="settings">设置</button>
+      <button data-view="friends">朋友</button>
       <button data-view="private" class="private-btn hidden" id="navPrivate">私密</button>
       <button data-view="admin" class="hidden" id="navAdmin">管理</button>
     </nav>
     <div class="sidebar-foot">
       <button id="lockBtn">🔒 解锁私密</button>
+      <button id="accountBtn">👤 登录账号</button>
     </div>
   </aside>
 
@@ -281,6 +386,20 @@
 
     <!-- 首页 -->
     <section class="view active" id="view-home">
+      <header class="own-header">
+        <div class="own-left">
+          <div class="own-kicker">3.1415926535.com</div>
+          <h1 class="own-title">自己的博客</h1>
+          <p class="own-sub">记录生活 · 分享思考 · 慢慢生长</p>
+        </div>
+        <div class="own-right">
+          <div class="own-avatar">π</div>
+          <div class="own-time">
+            <span class="clock-time" id="clockTime">--:--:--</span>
+            <span class="clock-date" id="clockDate">--</span>
+          </div>
+        </div>
+      </header>
       <div class="top-grid">
         <!-- 音乐 -->
         <div class="panel music-panel">
@@ -304,6 +423,54 @@
             <div class="dots" id="dots"></div>
           </div>
           <div class="gallery-cap" id="galleryCap"></div>
+        </div>
+      </div>
+
+      <!-- 别人的博客 -->
+      <div class="others-section" id="othersSection">
+        <div class="others-head"><h2>别人的博客</h2><span class="hint" id="othersHint">登录后查看</span></div>
+
+        <div class="auth-box panel" id="authBox">
+          <h3>登录查看别人的博客</h3>
+          <p class="auth-sub">没有账号？填好名字和密码，点「注册账号」即可创建</p>
+          <div class="auth-fields">
+            <input id="authName" placeholder="名字" autocomplete="username">
+            <input id="authPwd" type="password" placeholder="密码" autocomplete="current-password">
+          </div>
+          <div class="auth-actions">
+            <button class="btn" id="authLoginBtn">登录</button>
+            <button class="btn ghost" id="authRegBtn">注册账号</button>
+          </div>
+          <p class="auth-msg" id="authMsg"></p>
+        </div>
+
+        <div id="othersGrid" style="display:none">
+          <div class="others-grid">
+          <div class="other-card" data-name="慢慢来">
+            <div class="other-avatar">📖</div>
+            <div class="other-name">慢慢来</div>
+            <div class="other-desc">一个写生活、写情绪的慢博客</div>
+            <div class="other-actions"></div>
+          </div>
+          <div class="other-card" data-name="代码与咖啡">
+            <div class="other-avatar">☕</div>
+            <div class="other-name">代码与咖啡</div>
+            <div class="other-desc">前端、后端与一杯拿铁</div>
+            <div class="other-actions"></div>
+          </div>
+          <div class="other-card" data-name="山野笔记">
+            <div class="other-avatar">🏔</div>
+            <div class="other-name">山野笔记</div>
+            <div class="other-desc">旅行、摄影、路上的故事</div>
+            <div class="other-actions"></div>
+          </div>
+          <div class="other-card" data-name="读书小站">
+            <div class="other-avatar">📚</div>
+            <div class="other-name">读书小站</div>
+            <div class="other-desc">书评、摘抄与读后感</div>
+            <div class="other-actions"></div>
+          </div>
+          </div>
         </div>
       </div>
 
@@ -419,6 +586,14 @@
       </div>
     </section>
 
+    <!-- 朋友 -->
+    <section class="view" id="view-friends">
+      <div class="panel">
+        <div class="panel-head"><h3>👥 朋友</h3><span class="hint">好友列表 · 点击聊天</span></div>
+        <div id="friendsList"></div>
+      </div>
+    </section>
+
     <!-- 私密 -->
     <section class="view" id="view-private">
       <div class="panel" id="privateContent">
@@ -476,6 +651,21 @@
   </div>
 </div>
 
+<!-- 聊天弹窗 -->
+<div class="modal" id="chatModal">
+  <div class="modal-box chat-box">
+    <div class="chat-head">
+      <h3 id="chatTitle">聊天</h3>
+      <button id="chatClose">✕</button>
+    </div>
+    <div class="chat-msgs" id="chatMsgs"></div>
+    <div class="chat-input-row">
+      <input id="chatInput" placeholder="说点什么...">
+      <button class="btn sm" id="chatSend">发送</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
   'use strict';
@@ -504,6 +694,7 @@
     $$('.view').forEach(function(v){ v.classList.toggle('active', v.id === 'view-' + view); });
     $$('.nav button').forEach(function(b){ b.classList.toggle('active', b.dataset.view === view); });
     if (view === 'admin') renderCodes();
+    if (view === 'friends') renderFriends();
   }
   $$('.nav button').forEach(function(b){
     b.addEventListener('click', function(){ go(b.dataset.view); });
@@ -797,6 +988,207 @@
   }
   $('#aiSend').addEventListener('click', sendAi);
   $('#aiInput').addEventListener('keydown', function(e){ if (e.key === 'Enter') sendAi(); });
+
+  /* ---------- 时钟 ---------- */
+  function updateClock(){
+    var d = new Date();
+    function p(n){ return n < 10 ? '0' + n : '' + n; }
+    var ct = document.getElementById('clockTime');
+    var cd = document.getElementById('clockDate');
+    if (ct) ct.textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+    if (cd) cd.textContent = (d.getMonth() + 1) + '月' + d.getDate() + '日 周' + '日一二三四五六'.charAt(d.getDay());
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  /* ---------- 账号：注册 / 登录 ---------- */
+  function getAccounts(){ return store.get('sg_accounts', []); }
+  function currentUser(){ return store.get('sg_user', null); }
+
+  function refreshAuth(){
+    var u = currentUser();
+    var logged = !!u;
+    $('#authBox').style.display = logged ? 'none' : 'block';
+    $('#othersGrid').style.display = logged ? 'block' : 'none';
+    $('#othersHint').textContent = logged ? ('欢迎，' + u) : '登录后查看';
+    $('#accountBtn').textContent = logged ? ('👤 ' + u + ' · 退出') : '👤 登录账号';
+  }
+  refreshAuth();
+
+  $('#authLoginBtn').addEventListener('click', function(){
+    var n = $('#authName').value.trim();
+    var p = $('#authPwd').value.trim();
+    var msg = $('#authMsg');
+    msg.className = 'auth-msg';
+    if (!n || !p) { msg.textContent = '请输入名字和密码'; return; }
+    var accs = getAccounts();
+    var found = null;
+    for (var i = 0; i < accs.length; i++) { if (accs[i].name === n) { found = accs[i]; break; } }
+    if (!found) { msg.textContent = '账号不存在，请先点「注册账号」'; return; }
+    if (found.pwd !== hashStr(p)) { msg.textContent = '密码不正确'; return; }
+    store.set('sg_user', n);
+    msg.textContent = '';
+    refreshAuth();
+  });
+
+  $('#authRegBtn').addEventListener('click', function(){
+    var n = $('#authName').value.trim();
+    var p = $('#authPwd').value.trim();
+    var msg = $('#authMsg');
+    msg.className = 'auth-msg';
+    if (!n || !p) { msg.textContent = '请输入名字和密码'; return; }
+    if (n.length < 2) { msg.textContent = '名字至少 2 个字符'; return; }
+    if (p.length < 4) { msg.textContent = '密码至少 4 位'; return; }
+    var accs = getAccounts();
+    for (var i = 0; i < accs.length; i++) { if (accs[i].name === n) { msg.textContent = '这个名字已被注册，换一个吧'; return; } }
+    accs.push({ name: n, pwd: hashStr(p) });
+    store.set('sg_accounts', accs);
+    store.set('sg_user', n);
+    msg.className = 'auth-msg ok';
+    msg.textContent = '注册成功，已自动登录';
+    refreshAuth();
+  });
+
+  $('#accountBtn').addEventListener('click', function(){
+    if (currentUser()) {
+      store.set('sg_user', null);
+      refreshAuth();
+      return;
+    }
+    go('home');
+    var box = $('#authBox');
+    if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  /* ---------- 好友 / 聊天 ---------- */
+  function getFriends(){ return store.get('sg_friends', []); }
+  function isFriend(name){ return getFriends().some(function(f){ return f.name === name; }); }
+
+  function refreshOtherCards(){
+    $$('.other-card').forEach(function(card){
+      var name = card.dataset.name;
+      var act = card.querySelector('.other-actions');
+      if (!act) return;
+      act.innerHTML = '';
+      if (isFriend(name)) {
+        var badge = document.createElement('span');
+        badge.className = 'friend-badge';
+        badge.textContent = '已加好友';
+        act.appendChild(badge);
+        var chatBtn = document.createElement('button');
+        chatBtn.className = 'btn sm';
+        chatBtn.textContent = '💬 聊天';
+        chatBtn.addEventListener('click', function(){ openChat(name); });
+        act.appendChild(chatBtn);
+      } else {
+        var addBtn = document.createElement('button');
+        addBtn.className = 'btn sm ghost';
+        addBtn.textContent = '＋ 加好友';
+        addBtn.addEventListener('click', function(){
+          var fs = getFriends();
+          if (!isFriend(name)) { fs.push({ name: name, addedAt: Date.now() }); store.set('sg_friends', fs); }
+          refreshOtherCards();
+          renderFriends();
+        });
+        act.appendChild(addBtn);
+      }
+    });
+  }
+  refreshOtherCards();
+
+  var blogAvatars = { '慢慢来': '📖', '代码与咖啡': '☕', '山野笔记': '🏔', '读书小站': '📚' };
+
+  function renderFriends(){
+    var box = $('#friendsList');
+    if (!box) return;
+    var fs = getFriends();
+    box.innerHTML = '';
+    if (!fs.length) {
+      box.innerHTML = '<div class="friends-empty">还没有好友<br><span>去首页「别人的博客」里点「＋ 加好友」添加吧</span></div>';
+      return;
+    }
+    fs.forEach(function(f){
+      var item = document.createElement('div');
+      item.className = 'friend-item';
+      var av = document.createElement('div');
+      av.className = 'friend-avatar';
+      av.textContent = blogAvatars[f.name] || '👤';
+      var info = document.createElement('div');
+      info.className = 'friend-info';
+      info.innerHTML = '<div class="friend-name"></div><div class="friend-sub">已加好友</div>';
+      info.querySelector('.friend-name').textContent = f.name;
+      var btn = document.createElement('button');
+      btn.className = 'btn sm';
+      btn.textContent = '💬 聊天';
+      btn.addEventListener('click', function(){ openChat(f.name); });
+      item.appendChild(av); item.appendChild(info); item.appendChild(btn);
+      box.appendChild(item);
+    });
+  }
+  renderFriends();
+
+  var chatTarget = null;
+  function getChats(){ return store.get('sg_chats', {}); }
+
+  function renderChat(){
+    var box = $('#chatMsgs');
+    if (!box) return;
+    box.innerHTML = '';
+    var chats = getChats();
+    var msgs = chats[chatTarget] || [];
+    if (!msgs.length) {
+      box.innerHTML = '<p class="chat-empty">还没有消息，打个招呼吧 👋</p>';
+    } else {
+      msgs.forEach(function(m){
+        var d = document.createElement('div');
+        d.className = 'bubble ' + (m.from === 'me' ? 'user' : 'ai');
+        d.textContent = m.text;
+        box.appendChild(d);
+      });
+    }
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function openChat(name){
+    chatTarget = name;
+    $('#chatTitle').textContent = '💬 ' + name;
+    renderChat();
+    $('#chatModal').classList.add('show');
+    setTimeout(function(){ $('#chatInput').focus(); }, 50);
+  }
+
+  $('#chatClose').addEventListener('click', function(){ $('#chatModal').classList.remove('show'); });
+  $('#chatModal').addEventListener('click', function(e){ if (e.target === $('#chatModal')) $('#chatModal').classList.remove('show'); });
+
+  var friendReplies = [
+    '哈哈，你好呀！',
+    '最近在忙什么呢？',
+    '欢迎来我的博客逛逛～',
+    '这个想法挺有意思的。',
+    '改天一起聊聊书吧。'
+  ];
+
+  function sendChat(){
+    var inp = $('#chatInput');
+    var t = inp.value.trim();
+    if (!t || !chatTarget) return;
+    var chats = getChats();
+    if (!chats[chatTarget]) chats[chatTarget] = [];
+    chats[chatTarget].push({ from: 'me', text: t, time: Date.now() });
+    store.set('sg_chats', chats);
+    inp.value = '';
+    renderChat();
+    var target = chatTarget;
+    setTimeout(function(){
+      var c2 = getChats();
+      if (!c2[target]) c2[target] = [];
+      c2[target].push({ from: 'them', text: friendReplies[Math.floor(Math.random() * friendReplies.length)], time: Date.now() });
+      store.set('sg_chats', c2);
+      if (chatTarget === target) renderChat();
+    }, 900);
+  }
+  $('#chatSend').addEventListener('click', sendChat);
+  $('#chatInput').addEventListener('keydown', function(e){ if (e.key === 'Enter') sendChat(); });
 
 })();
 </script>
